@@ -1,0 +1,325 @@
+TEST
+line2<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2DA98B">
+<title>استبيان الرضا والارتباط الوظيفي - مركز الإحالات الطبية</title>
+<style>
+@font-face { font-family:'Sakkal'; src:url('https://3zsaeeds.github.io/survey-formlast/majalla.ttf') format('truetype'); font-display:swap; }
+:root{
+  --g:#2DA98B; --g2:#23907A; --b:#73B7C4; --s:#C3BE9D; --s2:#E9E5D3; --ink:#1f2d2a; --mute:#6f7a77;
+  --c5:#2DA98B; --c4:#62C0A8; --c3:#B9B391; --c2:#E2A877; --c1:#D7735F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Sakkal','Traditional Arabic','Segoe UI',Tahoma,sans-serif; font-size:21px; line-height:1.55;
+  background-color:var(--s);
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255,255,255,.45), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M26 18h4v8h8v4h-8v8h-4v-8h-8v-4h8z' fill='%23ffffff' fill-opacity='.16'/%3E%3C/svg%3E");
+  min-height:100vh;
+}
+/* ===== الرأس ===== */
+.hero{position:relative; color:#fff; text-align:center; padding:26px 16px 58px;
+  background:linear-gradient(135deg,var(--g) 0%,var(--g2) 55%,#1f7f78 100%); overflow:hidden}
+.hero::before{content:""; position:absolute; inset:0; opacity:.18;
+  background:radial-gradient(circle at 12% 30%, var(--b) 0 70px, transparent 71px), radial-gradient(circle at 92% 85%, #fff 0 46px, transparent 47px), radial-gradient(circle at 70% 10%, var(--b) 0 26px, transparent 27px)}
+.hero .org{position:relative; font-size:18px; opacity:.92; letter-spacing:.3px}
+.hero h1{position:relative; margin:2px 0 0; font-size:32px; font-weight:700; line-height:1.25}
+.hero svg.wave{position:absolute; bottom:-1px; left:0; width:100%; height:42px}
+/* ===== شريط التقدم ===== */
+.progress{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); box-shadow:0 2px 10px rgba(0,0,0,.06); padding:10px 14px 8px; display:none}
+.progress.on{display:block}
+body.inprog main{margin-top:16px}
+body.inprog .hero{padding-bottom:40px}
+.segs{display:flex; gap:4px; max-width:720px; margin:0 auto}
+.seg{flex:1; height:7px; border-radius:6px; background:#e3e6e4; overflow:hidden}
+.seg i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--b),var(--g)); border-radius:6px; transition:width .5s}
+.seg.done i{width:100%}
+.plabel{max-width:720px; margin:5px auto 0; display:flex; justify-content:space-between; font-size:16px; color:var(--mute)}
+.plabel b{color:var(--g2)}
+/* ===== البطاقة ===== */
+main{max-width:760px; margin:-34px auto 0; padding:0 12px 34px; position:relative}
+.card{background:#fff; border-radius:22px; padding:24px 18px 20px; box-shadow:0 14px 34px rgba(31,45,42,.14); position:relative; overflow:hidden; animation:rise .45s ease both}
+.card::before{content:""; position:absolute; top:0; right:0; left:0; height:6px; background:linear-gradient(90deg,var(--b),var(--g),var(--s))}
+@keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+.shead{display:flex; align-items:center; gap:14px; margin-bottom:10px}
+.badge{flex:none; width:58px; height:58px; border-radius:18px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(140deg,var(--g),var(--b)); box-shadow:0 8px 18px rgba(45,169,139,.35)}
+.badge svg{width:30px; height:30px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.shead small{display:block; color:var(--mute); font-size:16px; line-height:1.2}
+.shead h2{margin:0; font-size:28px; color:var(--g2); line-height:1.25}
+.lead{margin:6px 0 12px}
+/* ===== الأسئلة ===== */
+.q{margin:12px 0; padding:14px 14px 14px; border-radius:16px; background:#f8faf9; border:1px solid #edf1ef; transition:.2s}
+.q.ok{background:#f2faf7; border-color:#d3ece4}
+.q.missing{border-color:#e7a49a; background:#fff6f4}
+.q .t{display:flex; gap:10px; align-items:flex-start; font-weight:700; margin-bottom:11px; font-size:21px; line-height:1.45}
+.q .n{flex:none; min-width:32px; height:32px; border-radius:10px; display:grid; place-items:center; font-size:17px; background:#e6ece9; color:var(--mute); transition:.2s}
+.q.ok .n{background:var(--g); color:#fff}
+.q.missing .t{color:#b5412f}
+.scale{display:grid; grid-template-columns:repeat(5,1fr); gap:6px}
+.scale label{position:relative; cursor:pointer; user-select:none; text-align:center; font-size:16px; line-height:1.15; padding:10px 2px 9px; border-radius:12px; background:#fff; border:1.5px solid #dfe5e2; transition:transform .12s, background .15s, border-color .15s, color .15s; display:flex; flex-direction:column; align-items:center; gap:5px}
+.scale label::before{content:""; width:14px; height:14px; border-radius:50%; border:2px solid var(--c); background:#fff; transition:.15s}
+.scale label:active{transform:scale(.96)}
+.scale input{position:absolute; opacity:0; pointer-events:none}
+.scale label:has(input:checked){background:var(--c); border-color:var(--c); color:#fff; box-shadow:0 6px 14px -6px var(--c)}
+.scale label:has(input:checked)::before{background:#fff; border-color:#fff; box-shadow:inset 0 0 0 3px var(--c)}
+.scale label:nth-child(1){--c:var(--c5)} .scale label:nth-child(2){--c:var(--c4)} .scale label:nth-child(3){--c:var(--c3)} .scale label:nth-child(4){--c:var(--c2)} .scale label:nth-child(5){--c:var(--c1)}
+/* ===== الحقول ===== */
+.field{margin:14px 0 4px}
+.field label.h{display:block; font-weight:700; margin-bottom:6px; font-size:21px}
+select,input[type=text],textarea{width:100%; font:inherit; font-size:20px; padding:11px 14px; border:1.5px solid #dfe5e2; border-radius:14px; background:#fbfcfc; color:var(--ink); transition:.15s; appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%232DA98B' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:16px center; padding-left:40px}
+select:focus,input:focus,textarea:focus{outline:none; border-color:var(--g); box-shadow:0 0 0 4px rgba(45,169,139,.15); background:#fff}
+textarea{min-height:104px; resize:vertical}
+input#emp{text-align:center; font-size:26px; letter-spacing:3px; direction:ltr}
+/* ===== الأزرار ===== */
+.nav{display:flex; gap:10px; margin-top:20px; align-items:center}
+button{font-family:inherit; font-size:21px; font-weight:700; border:0; border-radius:50px; padding:12px 26px; cursor:pointer; transition:transform .12s, box-shadow .2s, opacity .2s}
+button:active{transform:scale(.97)}
+.primary{flex:1; color:#fff; background:linear-gradient(90deg,var(--g),var(--b)); box-shadow:0 10px 20px -8px rgba(45,169,139,.7)}
+.ghost{background:#eef4f2; color:var(--g2)}
+button:disabled{opacity:.6; cursor:default}
+.count{font-size:16px; color:var(--mute); white-space:nowrap}
+.err{color:#b5412f; font-size:17px; min-height:20px; margin-top:8px}
+/* ===== عناصر ===== */
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 6px}
+.tile{background:var(--s2); border-radius:16px; padding:12px 6px; text-align:center; font-size:16px; color:#5d5a47}
+.tile b{display:block; font-size:24px; color:var(--g2); line-height:1.2}
+.note{display:flex; gap:10px; background:#f3f8f6; border:1px dashed #bfe0d5; border-radius:14px; padding:11px 13px; font-size:17px; color:#47615a; margin:12px 0}
+.note svg{flex:none; width:22px; height:22px; stroke:var(--g); fill:none; stroke-width:1.8; margin-top:3px}
+.center{text-align:center}
+.check{width:96px; height:96px; margin:6px auto 4px; display:block}
+.check circle{stroke:var(--g); stroke-width:4; fill:#eaf6f2; stroke-dasharray:300; stroke-dashoffset:300; animation:draw .8s ease forwards}
+.check path{stroke:var(--g); stroke-width:6; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:80; stroke-dashoffset:80; animation:draw .5s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.code{display:inline-block; direction:ltr; font-family:ui-monospace,Consolas,monospace; font-size:30px; letter-spacing:4px; color:var(--g2); background:linear-gradient(#fff,#f1f8f6); border:2px dashed var(--b); border-radius:16px; padding:12px 22px; margin:8px auto}
+.demo{background:#fff3cd; color:#7a5b00; text-align:center; font-size:16px; padding:5px}
+footer{text-align:center; font-size:16px; color:#5c5a4a; padding:6px 10px 22px}
+@media (min-width:900px){
+  body{font-size:23px}
+  main{max-width:840px}
+  .card{padding:30px 30px 26px}
+  .hero h1{font-size:40px} .hero .org{font-size:20px}
+  .q .t{font-size:23px} .scale label{font-size:18px; padding:12px 4px 11px} .scale{gap:10px}
+  .shead h2{font-size:32px} .shead small{font-size:18px}
+  .plabel{font-size:18px}
+}
+@media (max-width:420px){
+  body{font-size:20px}
+  .hero h1{font-size:28px}
+  .scale{gap:4px} .scale label{font-size:14.5px; padding:9px 1px 8px}
+  .q{padding:12px 10px} .q .t{font-size:20px}
+  .shead h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo" hidden>نسخة عرض — الإجابات لا تُحفظ</div>
+<div class="hero">
+  <div class="org">مركز الإحالات الطبية · إدارة الموارد البشرية</div>
+  <h1>استبيان الرضا والارتباط الوظيفي</h1>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,20 1440,40 L1440,80 L0,80 Z" fill="#C3BE9D"/></svg>
+</div>
+<div class="progress" id="progress"><div class="segs" id="segs"></div><div class="plabel"><span id="pname"></span><b id="pnum"></b></div></div>
+<main><div class="card" id="view"></div></main>
+<footer>© 2026 مركز الإحالات الطبية - إدارة الموارد البشرية</footer>
+
+<script>
+// ===== الإعداد: رابط Apps Script (فارغ = وضع العرض) =====
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwRRzEk7SKby-MnNxbVRq2MvVaSJXNtNM0DONiQSgLUjY1qCoxq04bLZWw4lH4735TOjg/exec";
+
+const SCALE = ["أوافق بشدة","أوافق","محايد","أعارض","أعارض بشدة"]; // القيم 5..1
+const DEPTS = ["مكتب المدير العام التنفيذي","الإدارة التنفيذية للخدمات المشتركة","إدارة الموارد البشرية","إدارة الخدمات اللوجستية","إدارة التقنية الرقمية والدعم","إدارة الشؤون المالية والإدارية","الإدارة التنفيذية للوصول للرعاية الصحية","إدارة الحالات والمواعيد","إدارة الطاقات الاستيعابية","إدارة الإخلاء الطبي الجوي","إدارة القبول ودعم الوصول للخدمات الطبية","الإدارة التنفيذية للهيئات الطبية والملحقيات الصحية","أمانة الهيئة الطبية العليا","إدارة الشؤون الفنية","إدارة علاقات المرضى","إدارة التميز والحوكمة","إدارة الاستراتيجية والمواءمة","إدارة دعم القرار","إدارة المبادرات التحولية"];
+const AGES = ["من 20 إلى 30","من 31 إلى 40","من 41 إلى 50","51 فأكثر"];
+const TENURE = ["أقل من سنة","من سنة إلى أقل من 3","من 3 إلى 5","أكثر من 5"];
+
+const ICON = {
+ personal:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ chat:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ lead:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+ manager:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><path d="M16 11l2 2 4-4"/>',
+ work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',
+ learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
+ change:'<path d="M20 7a8 8 0 00-14.5-1M4 17a8 8 0 0014.5 1"/><path d="M20 3v4h-4M4 21v-4h4"/>',
+ culture:'<circle cx="7" cy="9" r="2.6"/><circle cx="17" cy="9" r="2.6"/><circle cx="12" cy="6" r="2.6"/><path d="M2.5 19c.6-3 2.4-4.5 4.5-4.5M21.5 19c-.6-3-2.4-4.5-4.5-4.5M7 20c.8-3.4 2.6-5 5-5s4.2 1.6 5 5"/>',
+ hr:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ heart:'<path d="M12 20s-7-4.4-9-9a4.8 4.8 0 019-2.6A4.8 4.8 0 0121 11c-2 4.6-9 9-9 9z"/>',
+ open:'<path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ hand:'<path d="M7 11V6a1.5 1.5 0 013 0v4M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V12M16 9.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1a6 6 0 01-5-2.7L3.5 14a1.5 1.5 0 012.4-1.8L7 13.5"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+
+const SECTIONS = [
+ {title:"التواصل", icon:"chat", q:["أتلقى المعلومات المهمة المتعلقة بعملي في الوقت المناسب","يتم تشجيعي على المشاركة في اجتماعات المركز وفعالياته","أعتقد أن هناك فرصًا كافية للتواصل وتبادل الأفكار بين الموظفين في المركز","أفهم رؤية المركز وأهدافه، وكيف يساهم عملي في تحقيقها","تتوفر قنوات واضحة لتقديم الملاحظات والاقتراحات","يتم التعامل مع شكاوى الموظفين في المركز بشكل فعال"]},
+ {title:"القيادة العليا", icon:"lead", q:["أعتقد أن الفريق القيادي في المركز يعمل على تحقيق الرؤية والأهداف المحددة","أشعر أن الفريق القيادي يشجع الابتكار والإبداع في المركز","أشعر أن الفريق القيادي يتعامل معي ومع زملائي بعدالة واحترام","أثق في القرارات التي يتخذها الفريق القيادي"]},
+ {title:"المدير المباشر", icon:"manager", q:["أشارك مديري المباشر في وضع أهداف عملي","يتعامل مديري المباشر مع اقتراحاتي بإيجابية","أحصل من مديري المباشر على ملاحظات تساعدني على التحسن","أستطيع مناقشة مشكلات العمل مع مديري المباشر بأريحية","يراعي مديري المباشر ظروفي الشخصية عند الحاجة"]},
+ {title:"العمل والأداء والتقدير", icon:"work", q:["مهامي ومسؤولياتي والأهداف المطلوبة مني واضحة لي","أعتقد أن عملية تقديم الملاحظات وتقييم الأداء للموظفين في المركز تقدم بشكل فعال","أعتقد أن أعباء العمل توزع على الموظفين بشكل عادل","تتوفر لدي الأدوات والموارد اللازمة لأداء عملي بكفاءة","أحصل على التقدير المناسب عند إنجاز عمل متميز","أرى أن فرص التقدم الوظيفي في المركز تُمنح بعدالة"]},
+ {title:"التدريب والتطوير", icon:"learn", q:["يوفر المركز فرصًا لتطوير الموظفين ونموهم","يشجع المركز الموظفين على اكتساب مهارات جديدة والتعلم المستمر","أرى أن برامج التدريب والتطوير التي يقدمها المركز فعالة"]},
+ {title:"التغيير والتحول", icon:"change", q:["يدير المركز التغيير بشكل فعال مما يسهل على الموظفين التكيف مع التغيير","يتم إشراك الموظفين بشكل كاف في عملية التغيير","يقدم المركز الدعم اللازم للموظفين خلال فترات التغيير"]},
+ {title:"بيئة العمل والثقافة", icon:"culture", q:["أشعر بالاحترام من زملائي في العمل","يتعامل المركز مع جميع الموظفين بعدالة ودون تمييز","يمتلك المركز بيئة عمل آمنة لجميع الموظفين","يوجد ثقافة عمل جماعية وتعاونية داخل المركز","أشعر بالرضا عن بيئة العمل وظروف العمل في المركز","يُؤخذ رأي الموظفين في الاعتبار عند اتخاذ القرارات التي تمسّهم","يتبع المركز سياسات تعزز التوازن بين العمل والحياة الشخصية للموظفين","أستطيع التعبير عن رأيي أو الاعتراض دون خوف من العواقب","ضغط العمل في حدود أستطيع التعامل معها دون إرهاق مستمر"]},
+ {title:"خدمات الموارد البشرية", icon:"hr", q:["توفر إدارة الموارد البشرية معلومات واضحة وكافية حول السياسات والإجراءات الخاصة بالموظفين","خدمات إدارة الموارد البشرية ذات جودة عالية","يتم التعامل مع استفساراتي ومشكلاتي لدى الموارد البشرية بسرعة وفعالية"]},
+ {title:"مؤشر الارتباط", icon:"heart", q:["بشكل عام، أنا راضٍ عن عملي في المركز","أشعر بالفخر لأنني أعمل في مركز الإحالات الطبية","أشعر أن عملي له أثر حقيقي في خدمة المرضى","أبذل جهدًا يتجاوز المطلوب مني عندما يحتاج العمل ذلك","أرغب في مواصلة مسيرتي المهنية في المركز"]}
+];
+const OPEN = ["ما أكثر شيء يعجبك في العمل بالمركز؟","ما أهم شيء تتمنى أن يتغير أو يتحسن؟","هل لديك أي اقتراحات أو ملاحظات أخرى؟"];
+
+let k=0; SECTIONS.forEach(s=> s.items = s.q.map(t=>({id:"Q"+String(++k).padStart(2,"0"), n:k, t})));
+const TOTALQ = k;
+const STEPS = ["مقدمة","البيانات الشخصية", ...SECTIONS.map(s=>s.title), "الأسئلة المفتوحة"];
+const LAST = STEPS.length-1;
+
+const store = { get(k){ try{return JSON.parse(localStorage.getItem(k))}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} }, del(k){ try{localStorage.removeItem(k)}catch(e){} } };
+let state = store.get("mrc26") || { step:0, a:{}, token:null };
+let cfg = { open:true, gate:true, code:true };
+const view = document.getElementById("view");
+const DEMO = !WEB_APP_URL;
+if (DEMO) document.getElementById("demoBar").hidden = false;
+const save = ()=> store.set("mrc26", state);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// رمز عرض فقط — في التشغيل الفعلي يُولَّد الرمز في الخادم ويُحفظ في الشيت للتحقق
+function makeCode(){ const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; const r=new Uint32Array(8); crypto.getRandomValues(r);
+  let c=[...r].map(x=>A[x%A.length]).join(""); if(!/[0-9]/.test(c)||!/[A-Z]/.test(c)) return makeCode(); return c.slice(0,4)+"-"+c.slice(4); }
+async function api(action, data={}) {
+  if (DEMO) {
+    await new Promise(r=>setTimeout(r,450));
+    if (action==="config") return {ok:true, ...cfg};
+    if (action==="gate") return {ok:true, token:"demo"};
+    if (action==="submit") return {ok:true, code: cfg.code ? makeCode() : null};
+  }
+  if (action==="config") return (await fetch(WEB_APP_URL+"?action=config")).json();
+  const p = new URLSearchParams({action, ...data});
+  return (await fetch(WEB_APP_URL,{method:"POST",body:p})).json();
+}
+
+// شريط التقدم: مقطع لكل خطوة
+const segs = document.getElementById("segs");
+segs.innerHTML = STEPS.slice(1).map(()=>'<div class="seg"><i></i></div>').join("");
+function progress(){
+  const bar=document.getElementById("progress");
+  bar.classList.toggle("on", state.step>0); document.body.classList.toggle("inprog", state.step>0);
+  [...segs.children].forEach((el,i)=>{ el.classList.toggle("done", i < state.step-1); el.firstChild.style.width = i===state.step-1 ? "45%" : ""; });
+  document.getElementById("pname").textContent = STEPS[state.step];
+  document.getElementById("pnum").textContent = state.step>0 ? `${state.step} من ${LAST}` : "";
+}
+function paint(html){ view.style.animation="none"; view.offsetHeight; view.style.animation=""; view.innerHTML = html; window.scrollTo({top:0}); }
+function head(icon, sub, title){ return `<div class="shead"><div class="badge">${svg(icon)}</div><div><small>${sub}</small><h2>${title}</h2></div></div>`; }
+
+function render(){
+  progress();
+  const s = state.step;
+  if (s===0) return renderIntro();
+  if (s===1) return renderPersonal();
+  if (s===LAST) return renderOpen();
+  return renderSection(SECTIONS[s-2], s-1);
+}
+
+function renderGate(){
+  progress();
+  paint(`${head("lock","قبل البدء","تأكيد المشاركة")}
+  <p class="lead">أدخل رقمك الوظيفي للتحقق من عدم تكرار المشاركة.</p>
+  <div class="field"><input type="text" id="emp" inputmode="numeric" autocomplete="off" placeholder="الرقم الوظيفي"></div>
+  <div class="note">${svg("shield")}<div>رقمك الوظيفي يُسجَّل في قائمة منفصلة لمعرفة من شارك فقط، <b>ولا يُحفظ مع إجاباتك</b> ولا يمكن ربطه بها.</div></div>
+  <div class="err" id="err"></div>
+  <div class="nav"><button class="primary" id="go">دخول</button></div>`);
+  const go = async ()=>{
+    const v = document.getElementById("emp").value.trim(), err=document.getElementById("err"), b=document.getElementById("go");
+    if(!/^\d{3,12}$/.test(v)) { err.textContent="الرجاء إدخال رقم وظيفي صحيح (أرقام فقط)."; return; }
+    b.disabled=true; b.textContent="جارٍ التحقق...";
+    try{ const r = await api("gate",{emp:v});
+      if(r.ok){ state.token=r.token; save(); render(); return; }
+      err.textContent = r.reason==="used" ? "هذا الرقم الوظيفي سبق أن شارك في الاستبيان. شكرًا لك." : (r.reason==="closed"?"الاستبيان مغلق حاليًا.":"تعذر التحقق، حاول مرة أخرى.");
+    }catch(e){ err.textContent="تعذر الاتصال، تحقق من الإنترنت وحاول مرة أخرى."; }
+    b.disabled=false; b.textContent="دخول";
+  };
+  document.getElementById("go").onclick = go;
+  document.getElementById("emp").onkeydown = e=>{ if(e.key==="Enter") go(); };
+}
+
+function renderIntro(){
+  paint(`${head("hand","أهلًا بك","رأيك يصنع الفرق")}
+  <p class="lead">يهدف هذا الاستبيان إلى التعرف على مستوى الارتباط والرضا الوظيفي لدى الموظفين في مركز الإحالات الطبية، لتحسين بيئة العمل وتطوير الخدمات.</p>
+  <div class="tiles"><div class="tile"><b>${TOTALQ}</b>عبارة</div><div class="tile"><b>8</b>دقائق تقريبًا</div><div class="tile"><b>100%</b>سرية</div></div>
+  <div class="note">${svg("shield")}<div>الاستبيان لا يطلب اسمك، وتُستخدم الإجابات لأغراض التحسين فقط. تُحفظ إجاباتك تلقائيًا ويمكنك الإكمال لاحقًا من نفس الجهاز.</div></div>
+  <div class="nav"><button class="primary" id="next">ابدأ الاستبيان</button></div>`);
+  document.getElementById("next").onclick = ()=>{ state.step=1; save(); render(); };
+}
+
+function sel(id, label, opts){
+  const v = state.a[id]||"";
+  return `<div class="field"><label class="h">${label}</label><select data-id="${id}"><option value="">اختر...</option>${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+}
+function renderPersonal(){
+  paint(`${head("personal","الخطوة الأولى","البيانات الشخصية")}
+  ${sel("dept","الإدارة",DEPTS)}${sel("age","العمر",AGES)}${sel("tenure","سنوات الخدمة في المركز",TENURE)}
+  <div class="err" id="err"></div>${navBtns()}`);
+  view.querySelectorAll("select").forEach(e=> e.onchange = ()=>{ state.a[e.dataset.id]=e.value; save(); });
+  bindNav(()=> ["dept","age","tenure"].every(i=>state.a[i]));
+}
+
+function renderSection(sec, idx){
+  const answered = ()=> sec.items.filter(it=>state.a[it.id]).length;
+  paint(`${head(sec.icon,`القسم ${idx} من ${SECTIONS.length} · ${sec.items.length} عبارات`,sec.title)}` + sec.items.map(it=>`
+   <div class="q ${state.a[it.id]?"ok":""}" id="b_${it.id}"><div class="t"><span class="n">${it.n}</span><span>${esc(it.t)}</span></div>
+   <div class="scale">${SCALE.map((o,i)=>`<label><input type="radio" name="${it.id}" value="${5-i}" ${state.a[it.id]==5-i?"checked":""}>${o}</label>`).join("")}</div></div>`).join("")
+   + `<div class="err" id="err"></div>${navBtns(`<span class="count" id="cnt">${answered()} من ${sec.items.length}</span>`)}`);
+  view.querySelectorAll("input[type=radio]").forEach(r=> r.onchange = ()=>{
+    state.a[r.name]=+r.value; save();
+    const box=document.getElementById("b_"+r.name); box.classList.remove("missing"); box.classList.add("ok");
+    document.getElementById("cnt").textContent = `${answered()} من ${sec.items.length}`;
+    if(answered()===sec.items.length) document.getElementById("err").textContent="";
+  });
+  bindNav(()=>{ const miss = sec.items.filter(it=>!state.a[it.id]); miss.forEach(it=>document.getElementById("b_"+it.id).classList.add("missing"));
+    if(miss.length) document.getElementById("b_"+miss[0].id).scrollIntoView({behavior:"smooth",block:"center"}); return !miss.length; });
+}
+
+function renderOpen(){
+  paint(`${head("open","الخطوة الأخيرة · اختيارية","الأسئلة المفتوحة")}` +
+   OPEN.map((t,i)=>`<div class="field"><label class="h">${t}</label><textarea data-id="O${i+1}" placeholder="اكتب هنا...">${esc(state.a["O"+(i+1)]||"")}</textarea></div>`).join("")
+   + `<div class="err" id="err"></div><div class="nav"><button class="ghost" id="back">السابق</button><button class="primary" id="send">إرسال الإجابات</button></div>`);
+  view.querySelectorAll("textarea").forEach(e=> e.oninput = ()=>{ state.a[e.dataset.id]=e.value; save(); });
+  document.getElementById("back").onclick = ()=>{ state.step--; save(); render(); };
+  document.getElementById("send").onclick = submit;
+}
+
+function navBtns(extra=""){ return `<div class="nav">${state.step>1?'<button class="ghost" id="back">السابق</button>':''}<button class="primary" id="next">التالي</button>${extra}</div>`; }
+function bindNav(valid){
+  const b=document.getElementById("back"); if(b) b.onclick=()=>{ state.step--; save(); render(); };
+  document.getElementById("next").onclick=()=>{ if(!valid()){ document.getElementById("err").textContent="الرجاء الإجابة على جميع الأسئلة في هذه الخطوة."; return; } state.step++; save(); render(); };
+}
+
+async function submit(){
+  const b=document.getElementById("send"), err=document.getElementById("err");
+  b.disabled=true; b.textContent="جارٍ الإرسال...";
+  try{
+    const r = await api("submit",{token:state.token||"", data:JSON.stringify(state.a)});
+    if(!r.ok) throw new Error(r.reason||"error");
+    store.del("mrc26"); state={step:0,a:{},token:null};
+    [...segs.children].forEach(el=>{el.classList.add("done"); el.firstChild.style.width="";}); document.getElementById("pname").textContent="تم الإرسال"; document.getElementById("pnum").textContent="✓";
+    paint(`<div class="center">
+      <svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M30 52l13 13 27-28"/></svg>
+      <h2 style="color:var(--g2);font-size:30px;margin:4px 0">شكرًا لمشاركتك</h2>
+      <p class="lead">تم استلام إجاباتك بنجاح. رأيك يساعدنا في تحسين بيئة العمل في المركز.</p>
+      ${r.code?`<p style="margin:14px 0 0;color:var(--mute)">رمز إتمام المشاركة</p><div class="code">${esc(r.code)}</div><div class="note" style="text-align:right">${svg("shield")}<div>احتفظ بهذا الرمز، وقد يُطلب منك لتأكيد مشاركتك. الرمز غير مرتبط بإجاباتك.</div></div>`:""}</div>`);
+  }catch(e){
+    err.textContent = e.message==="used"?"تم استخدام بيانات الدخول هذه مسبقًا.":e.message==="closed"?"الاستبيان مغلق حاليًا.":"تعذر الإرسال، تحقق من الإنترنت وحاول مرة أخرى — إجاباتك محفوظة.";
+    b.disabled=false; b.textContent="إرسال الإجابات";
+  }
+}
+
+(async function init(){
+  view.innerHTML = `<p class="center" style="color:var(--mute)">جارٍ التحميل...</p>`;
+  try{ const c = await api("config"); if(c && c.ok) cfg = c; }catch(e){}
+  if(!cfg.open){ progress(); return paint(`${head("lock","","الاستبيان مغلق")}<p class="lead">شكرًا لاهتمامك، الاستبيان غير متاح حاليًا.</p>`); }
+  if(cfg.gate && !state.token) return renderGate();
+  render();
+})();
+</script>
+</body>
+</html>
