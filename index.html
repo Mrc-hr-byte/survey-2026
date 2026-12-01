@@ -174,7 +174,9 @@ const STEPS = ["مقدمة","البيانات الشخصية", ...SECTIONS.map(s
 const LAST = STEPS.length-1;
 
 const store = { get(k){ try{return JSON.parse(localStorage.getItem(k))}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} }, del(k){ try{localStorage.removeItem(k)}catch(e){} } };
-let state = store.get("mrc26") || { step:0, a:{}, token:null };
+let state = store.get("mrc26") || { step:0, a:{}, token:null, v:2 };
+// إجابات محفوظة من نسخة الأسئلة السابقة (44): نحتفظ بالتوكن ونبدأ الإجابات من جديد
+if (state.v !== 2) state = { step:0, a:{}, token:state.token||null, v:2 };
 let cfg = { open:true, gate:true, code:true };
 const view = document.getElementById("view");
 const DEMO = !WEB_APP_URL;
@@ -298,7 +300,7 @@ async function submit(){
   try{
     const r = await api("submit",{token:state.token||"", data:JSON.stringify(state.a)});
     if(!r.ok) throw new Error(r.reason||"error");
-    store.del("mrc26"); state={step:0,a:{},token:null};
+    store.del("mrc26"); state={step:0,a:{},token:null,v:2};
     [...segs.children].forEach(el=>{el.classList.add("done"); el.firstChild.style.width="";}); document.getElementById("pname").textContent="تم الإرسال"; document.getElementById("pnum").textContent="✓";
     paint(`<div class="center">
       <svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M30 52l13 13 27-28"/></svg>
