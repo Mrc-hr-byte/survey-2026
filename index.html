@@ -97,6 +97,10 @@ button:disabled{opacity:.6; cursor:default}
 .check path{stroke:var(--g); stroke-width:6; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:80; stroke-dashoffset:80; animation:draw .5s .6s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .code{display:inline-block; direction:ltr; font-family:ui-monospace,Consolas,monospace; font-size:30px; letter-spacing:4px; color:var(--g2); background:linear-gradient(#fff,#f1f8f6); border:2px dashed var(--b); border-radius:16px; padding:12px 22px; margin:8px auto}
+.keep{background:#fff6e0; border:2px solid #f0b94a; border-radius:16px; padding:12px 14px; margin:16px 0 6px; color:#7a4e00}
+.keep b{display:block; font-size:22px; margin-bottom:2px}
+.keep span{font-size:17px}
+.small{font-size:16px; color:var(--mute); margin:6px 0 0}
 .demo{background:#fff3cd; color:#7a5b00; text-align:center; font-size:16px; padding:5px}
 footer{text-align:center; font-size:16px; color:#5c5a4a; padding:6px 10px 22px}
 @media (min-width:900px){
@@ -177,21 +181,19 @@ const store = { get(k){ try{return JSON.parse(localStorage.getItem(k))}catch(e){
 let state = store.get("mrc26") || { step:0, a:{}, token:null, v:2 };
 // إجابات محفوظة من نسخة الأسئلة السابقة (44): نحتفظ بالتوكن ونبدأ الإجابات من جديد
 if (state.v !== 2) state = { step:0, a:{}, token:state.token||null, v:2 };
-let cfg = { open:true, gate:true, code:true };
+let cfg = { open:true, code:true };
 const view = document.getElementById("view");
 const DEMO = !WEB_APP_URL;
 if (DEMO) document.getElementById("demoBar").hidden = false;
 const save = ()=> store.set("mrc26", state);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-// رمز عرض فقط — في التشغيل الفعلي يُولَّد الرمز في الخادم ويُحفظ في الشيت للتحقق
-function makeCode(){ const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; const r=new Uint32Array(8); crypto.getRandomValues(r);
-  let c=[...r].map(x=>A[x%A.length]).join(""); if(!/[0-9]/.test(c)||!/[A-Z]/.test(c)) return makeCode(); return c.slice(0,4)+"-"+c.slice(4); }
+// رمز عرض فقط — في التشغيل الفعلي يُولَّد الرمز في الخادم
+function makeCode(){ const A="ABCDEFGHJKLMNPQRSTUVWXYZ"; const r=new Uint32Array(3); crypto.getRandomValues(r); return [...r].map(x=>A[x%A.length]).join("")+"-XX-001"; }
 async function api(action, data={}) {
   if (DEMO) {
     await new Promise(r=>setTimeout(r,450));
     if (action==="config") return {ok:true, ...cfg};
-    if (action==="gate") return {ok:true, token:"demo"};
     if (action==="submit") return {ok:true, code: cfg.code ? makeCode() : null};
   }
   if (action==="config") return (await fetch(WEB_APP_URL+"?action=config")).json();
@@ -219,28 +221,6 @@ function render(){
   if (s===1) return renderPersonal();
   if (s===LAST) return renderOpen();
   return renderSection(SECTIONS[s-2], s-1);
-}
-
-function renderGate(){
-  progress();
-  paint(`${head("lock","قبل البدء","تأكيد المشاركة")}
-  <p class="lead">أدخل رقمك الوظيفي للتحقق من عدم تكرار المشاركة.</p>
-  <div class="field"><input type="text" id="emp" inputmode="numeric" autocomplete="off" placeholder="الرقم الوظيفي"></div>
-  <div class="note">${svg("shield")}<div>رقمك الوظيفي يُسجَّل في قائمة منفصلة لمعرفة من شارك فقط، <b>ولا يُحفظ مع إجاباتك</b> ولا يمكن ربطه بها.</div></div>
-  <div class="err" id="err"></div>
-  <div class="nav"><button class="primary" id="go">دخول</button></div>`);
-  const go = async ()=>{
-    const v = document.getElementById("emp").value.trim(), err=document.getElementById("err"), b=document.getElementById("go");
-    if(!/^\d{3,12}$/.test(v)) { err.textContent="الرجاء إدخال رقم وظيفي صحيح (أرقام فقط)."; return; }
-    b.disabled=true; b.textContent="جارٍ التحقق...";
-    try{ const r = await api("gate",{emp:v});
-      if(r.ok){ state.token=r.token; save(); render(); return; }
-      err.textContent = r.reason==="used" ? "هذا الرقم الوظيفي سبق أن شارك في الاستبيان. شكرًا لك." : (r.reason==="closed"?"الاستبيان مغلق حاليًا.":"تعذر التحقق، حاول مرة أخرى.");
-    }catch(e){ err.textContent="تعذر الاتصال، تحقق من الإنترنت وحاول مرة أخرى."; }
-    b.disabled=false; b.textContent="دخول";
-  };
-  document.getElementById("go").onclick = go;
-  document.getElementById("emp").onkeydown = e=>{ if(e.key==="Enter") go(); };
 }
 
 function renderIntro(){
@@ -298,7 +278,7 @@ async function submit(){
   const b=document.getElementById("send"), err=document.getElementById("err");
   b.disabled=true; b.textContent="جارٍ الإرسال...";
   try{
-    const r = await api("submit",{token:state.token||"", data:JSON.stringify(state.a)});
+    const r = await api("submit",{data:JSON.stringify(state.a)});
     if(!r.ok) throw new Error(r.reason||"error");
     store.del("mrc26"); state={step:0,a:{},token:null,v:2};
     [...segs.children].forEach(el=>{el.classList.add("done"); el.firstChild.style.width="";}); document.getElementById("pname").textContent="تم الإرسال"; document.getElementById("pnum").textContent="✓";
@@ -306,7 +286,8 @@ async function submit(){
       <svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M30 52l13 13 27-28"/></svg>
       <h2 style="color:var(--g2);font-size:30px;margin:4px 0">شكرًا لمشاركتك</h2>
       <p class="lead">تم استلام إجاباتك بنجاح. رأيك يساعدنا في تحسين بيئة العمل في المركز.</p>
-      ${r.code?`<p style="margin:14px 0 0;color:var(--mute)">رمز إتمام المشاركة</p><div class="code">${esc(r.code)}</div><div class="note" style="text-align:right">${svg("shield")}<div>احتفظ بهذا الرمز، وقد يُطلب منك لتأكيد مشاركتك. الرمز غير مرتبط بإجاباتك.</div></div>`:""}</div>`);
+      ${r.code?`<div class="keep"><b>⚠️ مهم: احتفظ برمز الإتمام</b><span>صوّر الشاشة أو انسخ الرمز، فهو إثبات مشاركتك وقد يُطلب منك.</span></div><div class="code">${esc(r.code)}</div><div><button class="ghost" id="copy">نسخ الرمز</button></div><p class="small">الرمز غير مرتبط بإجاباتك.</p>`:""}</div>`);
+    const cp=document.getElementById("copy"); if(cp) cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(r.code); cp.textContent="تم النسخ ✓"; }catch(e){ cp.textContent="انسخ الرمز يدويًا"; } };
   }catch(e){
     err.textContent = e.message==="used"?"تم استخدام بيانات الدخول هذه مسبقًا.":e.message==="closed"?"الاستبيان مغلق حاليًا.":"تعذر الإرسال، تحقق من الإنترنت وحاول مرة أخرى — إجاباتك محفوظة.";
     b.disabled=false; b.textContent="إرسال الإجابات";
@@ -317,7 +298,6 @@ async function submit(){
   view.innerHTML = `<p class="center" style="color:var(--mute)">جارٍ التحميل...</p>`;
   try{ const c = await api("config"); if(c && c.ok) cfg = c; }catch(e){}
   if(!cfg.open){ progress(); return paint(`${head("lock","","الاستبيان مغلق")}<p class="lead">شكرًا لاهتمامك، الاستبيان غير متاح حاليًا.</p>`); }
-  if(cfg.gate && !state.token) return renderGate();
   render();
 })();
 </script>
